@@ -1,0 +1,21 @@
+# News feed generation (pseudocode from report Section 4.5)
+
+def get_feed(current_user_id, page):
+    following = SELECT following_id FROM follows
+                WHERE follower_id = current_user_id
+
+    following.add(current_user_id)
+
+    posts = SELECT * FROM posts
+            WHERE user_id IN following
+            ORDER BY created_at DESC
+            LIMIT 10 OFFSET (page - 1) * 10
+
+    FOR each post IN posts:
+        post.like_count = COUNT(likes for post)
+        post.comment_count = COUNT(comments for post)
+        post.liked_by_me = EXISTS(like by current_user)
+
+    RETURN posts
+
+This is pseudocode as printed in the report, not directly executable Python.
